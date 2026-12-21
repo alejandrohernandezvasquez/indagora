@@ -12,3 +12,12 @@ graphify-out/
 datos-privados/
 *.csv
 *.log
+.claude/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.pem
+*.key
+*.p12
+*.pfx

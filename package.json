@@ -1,18 +1,26 @@
 {
   "name": "indagora",
   "version": "0.1.0",
+  "description": "Organizational diagnosis agent that investigates before it prescribes: every conclusion points to the sentence that supports it.",
   "private": true,
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alejandrohernandezvasquez/indagora.git"
+  },
+  "homepage": "https://indagora.hvlab.workers.dev",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "deploy": "npm run build && wrangler deploy",
-    "test": "vitest run && node --test scripts/smoke.test.mjs",
+    "test": "vitest run && node --test scripts/smoke.test.mjs scripts/revisar-publicable.test.mjs",
     "typecheck": "tsc -b",
     "db:migrate:local": "wrangler d1 migrations apply indagora-db --local",
     "db:migrate:remote": "wrangler d1 migrations apply indagora-db --remote",
-    "cf-typegen": "wrangler types"
+    "cf-typegen": "wrangler types",
+    "revisar:publicable": "node scripts/revisar-publicable.mjs",
+    "hooks:instalar": "git config core.hooksPath .githooks"
   },
   "dependencies": {
     "hono": "^4.13.14",

@@ -1,0 +1,4 @@
+#!/bin/sh
+# Frena el commit si lo preparado trae llaves, rutas de una máquina, correos personales
+# o archivos que nunca se versionan. Se activa una vez con: git config core.hooksPath .githooks
+exec node scripts/revisar-publicable.mjs --preparados
