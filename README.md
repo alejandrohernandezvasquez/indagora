@@ -4,7 +4,7 @@
 
 **Before you fix a company, find out what's actually broken.**
 
-**Live demo:** https://indagora.hvlab.workers.dev. It runs in `DEMO_MODE`, which replays recorded runs of the fictional workshop case at no model cost. Add `?lang=en` to the URL for the English interface. The live demo is updated when this branch is deployed; until then it may show the earlier interface described in the demo video.
+**Live demo:** https://indagora.hvlab.workers.dev. It runs in `DEMO_MODE`, which replays recorded runs of the fictional workshop case at no model cost. Add `?lang=en` to the URL for the English interface.
 
 **Demo video (3 min):** https://youtu.be/G1YpbEGqHDs
 
