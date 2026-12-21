@@ -1,5 +1,6 @@
 import { Hono } from "hono";
 import { bodyLimit } from "hono/body-limit";
+import { secureHeaders } from "hono/secure-headers";
 import { rutasAgente } from "./rutas/agente";
 import { rutasCaso } from "./rutas/caso";
 import { rutasEntregables } from "./rutas/entregables";
@@ -9,6 +10,18 @@ import { rutasGasto } from "./rutas/gasto";
 import { conSesion, type Ambiente } from "./rutas/sesion";
 
 const app = new Hono<Ambiente>();
+
+// Cabeceras de seguridad en toda la API: solo JSON, nunca embebible, sin referer a terceros.
+// La SPA recibe las suyas de public/_headers (las sirve el runtime de assets, no el Worker).
+app.use(
+  "/api/*",
+  secureHeaders({
+    contentSecurityPolicy: { defaultSrc: ["'none'"], frameAncestors: ["'none'"] },
+    crossOriginResourcePolicy: "same-origin",
+    referrerPolicy: "strict-origin-when-cross-origin",
+    xFrameOptions: "DENY",
+  }),
+);
 
 // Estado del servicio; va antes de la sesión para no crear una en cada sondeo
 app.get("/api/salud", (c) =>
