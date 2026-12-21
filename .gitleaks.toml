@@ -1,0 +1,8 @@
+# Reglas por omisión de gitleaks, más una excepción: la prueba del revisor de publicación
+# contiene llaves falsas a propósito para comprobar que se detectan.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Valores falsos de prueba del revisor de publicación"
+paths = ['''^scripts/revisar-publicable\.test\.mjs$''']
