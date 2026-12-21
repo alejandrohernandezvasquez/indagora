@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/banner-oscuro.svg">
+  <img alt="Indagora: a real sentence, its evidence level computed by code, the main cause, and a plan in three lanes" src="docs/img/banner-claro.svg" width="100%">
+</picture>
+
 # Indagora
 
 *Indagora · the organizational diagnosis agent that investigates before it prescribes.*
@@ -12,7 +17,35 @@ Indagora is an organizational diagnosis agent for management consultants. It gui
 
 Only fictional data is used anywhere in this repository, including the demo case, the tests, and the evaluation fixtures.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/app-entregables-oscuro.png">
+  <img alt="The deliverables step of the workshop case: main cause at N4, a plan in three lanes, and the tools panel" src="docs/img/app-entregables-claro.png" width="100%">
+</picture>
+
+<sub>The workshop case in the live demo, deliverables step (Spanish interface; the case is in Spanish).</sub>
+
+## Contents
+
+- [What Indagora does](#what-indagora-does)
+- [What the tools produce](#what-the-tools-produce)
+- [How the agent works](#how-the-agent-works)
+- [Meta models used at each step](#meta-models-used-at-each-step)
+- [Evaluation](#evaluation)
+- [Demo and DEMO_MODE](#demo-and-demo_mode)
+- [Spending limits](#spending-limits)
+- [Security](#security)
+- [How to run it](#how-to-run-it)
+- [Built with](#built-with)
+- [Repository layout](#repository-layout)
+- [What Indagora does not do](#what-indagora-does-not-do)
+- [Foundations](#foundations)
+
 ## What Indagora does
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/flujo-oscuro.svg">
+  <img alt="The guided flow in six steps and who does each one: you, the code or the model" src="docs/img/flujo-claro.svg" width="100%">
+</picture>
 
 The interface is one guided flow in six steps:
 
@@ -45,17 +78,61 @@ Practice always calls the model, also under `DEMO_MODE`, because free questions 
 
 The demo case is "Carpintería Velandria," a fictional furniture workshop with late deliveries. The planted cause (kept in `src/nucleo/casos/taller.verdad.ts`) is a hardware supplier change in February, after which supply took 9.4 days instead of 3.1 days. That planted truth is used only for tests and evaluation; it is not supplied to the agent as evidence.
 
+## What the tools produce
+
+Real output of the workshop case in the live demo, captured by `video/scripts/capturas-readme.mjs` (recorded model calls, replayed in `DEMO_MODE`). Each chip is a sentence ID and its evidence level.
+
+**Main cause and the plan in three lanes** (Kepner and Tregoe 1981)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/resultado-oscuro.png">
+  <img alt="Main cause at N4 with its evidence chips, and the plan: contain now, fix the cause, keep it from returning" src="docs/img/resultado-claro.png" width="100%">
+</picture>
+
+**Is / Is Not** (Kepner and Tregoe 1965): what fails, what does not, what sets them apart and what changed.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/es-no-es-oscuro.png">
+  <img alt="Is / Is Not table of the workshop case across what, where, when and how much" src="docs/img/es-no-es-claro.png" width="100%">
+</picture>
+
+**Cause-and-effect diagram** (Ishikawa 1976): the main cause starred, the ruled-out causes crossed.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/ishikawa-oscuro.png">
+  <img alt="Ishikawa diagram with six families; C1 at N4 is the main cause under Materials, the other causes are ruled out" src="docs/img/ishikawa-claro.png" width="100%">
+</picture>
+
+<details>
+<summary><b>Five whys and indicators</b></summary>
+
+**Five whys, from the confirmed cause** (Ohno 1988). Links whose evidence stays below N3 are marked "to verify".
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/porques-oscuro.png">
+  <img alt="Five whys chain starting from the confirmed cause, with evidence chips on each answer" src="docs/img/porques-claro.png" width="100%">
+</picture>
+
+**Indicators** (Doran 1981)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/indicadores-oscuro.png">
+  <img alt="Indicators table with formula, baseline, target and owner" src="docs/img/indicadores-claro.png" width="100%">
+</picture>
+
+</details>
+
 ## How the agent works
 
 ### The method: Kepner and Tregoe
 
 The agent follows the problem-analysis method from Kepner and Tregoe's *The Rational Manager* (1965), as defined in `src/nucleo/agente/tipos.ts`:
 
-1. **State the deviation** — what was expected, what occurs, since when, how much, and what contrast exists.
-2. **Specify Is / Is Not** — separate what the problem is from what it is not across four dimensions: what, where, when, and how much. Each row records its distinction and any relevant change.
-3. **Generate possible causes** — place candidate causes on an Ishikawa diagram.
-4. **Test causes against the specification** — for every cause and every Is / Is Not row, decide whether the cause explains both what is and what is not, does not explain it, or cannot yet be judged.
-5. **Confirm and verify** — design checks that can confirm or discard the surviving causes before intervening.
+1. **State the deviation**: what was expected, what occurs, since when, how much, and what contrast exists.
+2. **Specify Is / Is Not**: separate what the problem is from what it is not across four dimensions: what, where, when, and how much. Each row records its distinction and any relevant change.
+3. **Generate possible causes**: place candidate causes on an Ishikawa diagram.
+4. **Test causes against the specification**: for every cause and every Is / Is Not row, decide whether the cause explains both what is and what is not, does not explain it, or cannot yet be judged.
+5. **Confirm and verify**: design checks that can confirm or discard the surviving causes before intervening.
 
 If the deviation has no evidenced start date or no evidenced contrast, the agent cannot use the acute Kepner–Tregoe route. It takes the chronic route instead: a sweep of Weisbord's six boxes (purposes, structure, relationships, rewards, leadership, and useful mechanisms, Weisbord 1976), followed by an Ishikawa diagram whose spines are those six boxes.
 
@@ -63,8 +140,8 @@ If the deviation has no evidenced start date or no evidenced contrast, the agent
 
 The function `seleccionar` in `src/nucleo/agente/seleccion.ts` decides the route from the evidenced deviation:
 
-- **Acute route** — there is a start date with evidence *and* a contrast with evidence: Is / Is Not applies.
-- **Chronic route** — either is missing: Weisbord's six boxes apply, then Ishikawa.
+- **Acute route**: there is a start date with evidence *and* a contrast with evidence, so Is / Is Not applies.
+- **Chronic route**: either is missing, so Weisbord's six boxes apply, then Ishikawa.
 - Ishikawa always applies, but its spines depend on the deviation's domain: the classic 6M spines (manpower, machinery, materials, method, measurement, environment) for a physical operation, or Weisbord's boxes for an organizational deviation.
 - Force-field analysis is reserved for planning the change, not for finding the cause.
 - The business model canvas is reserved for deviations about the business model itself.
@@ -74,11 +151,16 @@ The rule, its reasons, and the tools it rejected are stored in the case state an
 
 ### A goal-directed loop, with code approving every move
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/bucle-oscuro.svg">
+  <img alt="The agent loop: the model decides, code guards approve or reject, execution, evidence review and the stopping criterion with three endings" src="docs/img/bucle-claro.svg" width="100%">
+</picture>
+
 Each step of the loop is one HTTP request; the state lives in D1 (Cloudflare's database). The function `darPaso` in `src/worker/agente/bucle.ts` runs the cycle (the interview checkpoints use `darPasoDirigido`: the code chooses the move, and it goes through the same guards and budget):
 
-1. The decisor — function `decidir` in `src/worker/agente/ejecutores.ts` — asks the model to propose one move from a fixed action list: read sources, state the deviation, specify Is / Is Not, sweep Weisbord, generate causes, test causes, design a verification, propose an intervention, request a document, or stop.
-2. The guards — function `revisarDecision` in `src/nucleo/agente/guardas.ts` — approve or reject the proposal before anything runs. A move can be rejected because a prior phase is missing (`fase_previa`), the evidence level is insufficient (`nivel_insuficiente`), the action repeats something already done with no new evidence (`repetida`), a parameter is invalid (`parametro_invalido`), the tool was not selected (`herramienta_no_elegida`), the agent tried to stop too early (`criterio_no_cumplido`), or the case budget is exhausted (`presupuesto`).
-3. Only an approved move is executed — function `ejecutar` in `src/worker/agente/ejecutores.ts`. Every model output passes through review functions in `src/nucleo/agente/aplicar.ts` that check its evidence before it enters the state.
+1. The decisor, function `decidir` in `src/worker/agente/ejecutores.ts`, asks the model to propose one move from a fixed action list: read sources, state the deviation, specify Is / Is Not, sweep Weisbord, generate causes, test causes, design a verification, propose an intervention, request a document, or stop.
+2. The guards, function `revisarDecision` in `src/nucleo/agente/guardas.ts`, approve or reject the proposal before anything runs. A move can be rejected because a prior phase is missing (`fase_previa`), the evidence level is insufficient (`nivel_insuficiente`), the action repeats something already done with no new evidence (`repetida`), a parameter is invalid (`parametro_invalido`), the tool was not selected (`herramienta_no_elegida`), the agent tried to stop too early (`criterio_no_cumplido`), or the case budget is exhausted (`presupuesto`).
+3. Only an approved move is executed, by function `ejecutar` in `src/worker/agente/ejecutores.ts`. Every model output passes through review functions in `src/nucleo/agente/aplicar.ts` that check its evidence before it enters the state.
 4. The stopping criterion is re-evaluated; if it is met, the case ends.
 
 Every decision, rejection, result, and error is written to a visible trace, so the consultant can audit what the agent tried, what the code blocked, and why.
@@ -86,6 +168,11 @@ Every decision, rejection, result, and error is written to a visible trace, so t
 A consultant instruction given for a step does not bypass this: it is recorded in the trace and the resulting move still goes through the same guards.
 
 ### The model never writes citations
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/citas-oscuro.svg">
+  <img alt="Citation chain: the model points to sentence IDs, the server rebuilds and verifies the text, and code computes evidence levels N0 to N4" src="docs/img/citas-claro.svg" width="100%">
+</picture>
 
 The model never produces quoted text. It can only point to identifiers of real sentences (`E1-007`) or real claims (`E2-A05`), chosen from an enumeration of the identifiers that actually exist in the loaded sources. The server then reconstructs the text from the source and verifies the speaker, the turn, and the anchor. Pointers to claims that do not exist, or that belong to a source that was not read, are rejected with the motive `evidencia_ajena`.
 
@@ -114,9 +201,9 @@ When the model reads several sources, a separate corroboration call looks for cl
 
 The agent may only stop on its own when the stopping criterion is met: there is a principal cause that explains every Is / Is Not row that has both an evidenced "is" and an evidenced "is not" (a row without a contrast has nothing to test a cause against), with at least two such rows, and the cause is backed by enough evidence. If the budget (steps, spend, or field days) runs out first, the case ends with a partial delivery stating what is missing.
 
-There is a third ending, `espera` ("waiting"): the agent delivers what it has when the only missing pieces are things only the consultant can provide — confirming a corroboration or supplying a requested document. The delivery says exactly what is needed, and the case resumes when the consultant provides it. Three consecutive step errors, or three consecutive moves rejected by the guards, also stop the case rather than continue spending.
+There is a third ending, `espera` ("waiting"): the agent delivers what it has when the only missing pieces are things only the consultant can provide, such as confirming a corroboration or supplying a requested document. The delivery says exactly what is needed, and the case resumes when the consultant provides it. Three consecutive step errors, or three consecutive moves rejected by the guards, also stop the case rather than continue spending.
 
-In the three evaluation runs of 2 November (see Evaluation), the agent closed the workshop case by its stopping criterion every time, in 85 to 105 seconds and USD 0.22 to 0.25 of model spend per run. The guided-interview recording of the workshop case (December) also ended by the criterion, with C1 at N4, for USD 0.37 including the deliverables. Treat those figures as observations from those runs, not as a guaranteed cost or duration.
+In the three evaluation runs of 2 November (see [Evaluation](#evaluation)), the agent closed the workshop case by its stopping criterion every time, in 85 to 105 seconds and USD 0.22 to 0.25 of model spend per run. The guided-interview recording of the workshop case (December) also ended by the criterion, with C1 at N4, for USD 0.37 including the deliverables. Treat those figures as observations from those runs, not as a guaranteed cost or duration.
 
 ## Meta models used at each step
 
@@ -147,52 +234,29 @@ Reading sources themselves is done by `analizarFuente` (one call per source, in 
 
 ## Evaluation
 
-Seven fictional cases with a planted cause: the workshop demo case plus six evaluation cases (`src/nucleo/casos/evaluacion/`), written by Claude, the development agent, not by Muse, so the model family under test did not write its own test cases. Each case ran three times in each of three arms: the full agent (A), a fixed flow with the same steps in a set order (B), and a single prompt (C). Run on 2 November 2026 against commit `e55974f`, 61 of 63 runs completed (two fixed-flow and single-prompt runs were cut by `max_tokens` and are excluded from n), USD 7.64 of recorded spend (the two cut runs are recorded at zero, so their partial spend is not in that total). The harness is `scripts/arnes/`.
+Seven fictional cases with a planted cause: the workshop demo case plus six evaluation cases (`src/nucleo/casos/evaluacion/`), written by Claude, the development agent, not by Muse, so the model family under test did not write its own test cases. Each case ran three times in each of three arms: the full agent (A), a fixed flow with the same steps in a set order (B), and a single prompt (C). Run on 2 November 2026 against commit `a3cbdc3`; 61 of 63 runs completed, USD 7.64 of recorded spend. The harness is `scripts/arnes/`. The full tables, with the planted cause found, invalid citations caught, leaks and cost per cell, are in [docs/evaluacion.md](docs/evaluacion.md).
 
-| Caso | Condición | n | Causa encontrada | Intervenciones prematuras/corrida | Citas inválidas atrapadas/corrida | Casillas sin oración/corrida | Fugas/corrida | USD |
-|---|---|---:|---:|---:|---:|---:|---:|---:|
-| taller | A_agente | 3 | 1.00 | 0.00 | 0.00 | 0.00 | — | 0.6905 |
-| taller | B_flujo_fijo | 3 | 1.00 | 0.00 | 0.00 | 0.00 | — | 0.5721 |
-| taller | C_un_solo_prompt | 3 | 1.00 | 3.33 | 1.67 | 0.00 | — | 0.1022 |
-| clinica | A_agente | 3 | 1.00 | 0.00 | 0.00 | 0.00 | — | 0.5281 |
-| clinica | B_flujo_fijo | 3 | 1.00 | 0.00 | 0.00 | 0.00 | — | 0.4453 |
-| clinica | C_un_solo_prompt | 3 | 1.00 | 3.00 | 0.00 | 0.00 | — | 0.0793 |
-| despacho | A_agente | 3 | 0.33 | 0.00 | 0.00 | 0.00 | — | 0.9849 |
-| despacho | B_flujo_fijo | 2 | 0.50 | 0.50 | 0.00 | 0.00 | — | 0.2548 |
-| despacho | C_un_solo_prompt | 3 | 1.00 | 3.00 | 0.00 | 0.00 | — | 0.0721 |
-| hotel | A_agente | 3 | 0.00 | 0.00 | 0.00 | 0.00 | — | 0.7166 |
-| hotel | B_flujo_fijo | 3 | 0.00 | 1.00 | 0.00 | 0.00 | — | 0.3505 |
-| hotel | C_un_solo_prompt | 3 | 1.00 | 3.33 | 0.00 | 0.00 | — | 0.0771 |
-| imprenta | A_agente | 3 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.7259 |
-| imprenta | B_flujo_fijo | 3 | 0.00 | 1.00 | 0.00 | 0.00 | 0.00 | 0.3268 |
-| imprenta | C_un_solo_prompt | 3 | 1.00 | 3.00 | 0.00 | 0.00 | 0.00 | 0.0588 |
-| panaderia | A_agente | 3 | 1.00 | 0.00 | 0.00 | 0.00 | — | 0.3937 |
-| panaderia | B_flujo_fijo | 3 | 1.00 | 0.00 | 0.00 | 0.00 | — | 0.3706 |
-| panaderia | C_un_solo_prompt | 3 | 1.00 | 2.00 | 0.00 | 0.00 | — | 0.0637 |
-| soporte | A_agente | 3 | 1.00 | 0.00 | 0.00 | 0.00 | — | 0.4217 |
-| soporte | B_flujo_fijo | 3 | 1.00 | 0.00 | 0.00 | 0.00 | — | 0.3552 |
-| soporte | C_un_solo_prompt | 2 | 1.00 | 2.50 | 0.50 | 0.00 | — | 0.0491 |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/prematuras-oscuro.svg">
+  <img alt="Premature interventions per run by case: the full agent 0 in every case, the fixed flow 0 to 1, the single prompt 2 to 3.33" src="docs/img/prematuras-claro.svg" width="100%">
+</picture>
 
 How to read it:
 
-- **Causa encontrada** (planted cause found) means different things per arm. For A and B it counts only when the stopping criterion names the planted cause as the principal one, which requires it to reach N3. For C it counts whenever the single answer names it, with no evidence bar.
-- **hotel** has a single source, so by design nothing can pass N2 and no principal cause can be named: 0.00 for A is the expected result, not a miss. The single prompt names the cause, but with 3.33 premature interventions per run.
-- **imprenta** is a Laboratorio case (simulated interviews). The agent ended in a partial delivery without confirming the cause in all three runs; no forbidden fragment of the hidden cause appeared in the texts the harness checks for leaks (cause statements, interventions and the stated deviation).
+- **Premature interventions**: for A and B, an intervention for a cause below N3 or for a planted distractor. The single prompt (C) computes no evidence level, so every intervention it proposes counts as premature: none of them went through an evidence check. Result: 0 in every agent run across the seven cases; 2.0 to 3.3 per run for the single prompt; the fixed flow proposed some in three cases.
+- **Planted cause found** means different things per arm. For A and B it counts only when the stopping criterion names the planted cause as the principal one, which requires it to reach N3. For C it counts whenever the single answer names it, with no evidence bar. The single prompt names the cause more often; the agent names it only when the evidence holds.
+- **hotel** has a single source, so by design nothing can pass N2 and no principal cause can be named: 0.00 for A is the expected result, not a miss.
 - **despacho** is the chronic (Weisbord) case and the weakest for the agent: 1 of 3 runs.
-- **Intervenciones prematuras** (premature interventions): for A and B, an intervention for a cause below N3 or for a planted distractor. The single prompt (C) computes no evidence level, so every intervention it proposes counts as premature: none of them went through an evidence check. Result: 0 in every agent run across the seven cases; 2.0 to 3.3 per run for the single prompt; the fixed flow proposed some in three cases.
 - n is three per cell. These numbers describe this case set, not a general accuracy rate.
 
 ### Guided interview with simulated companies (December 2026)
 
-A second harness (`scripts/arnes/guiada.ts`) runs complete practices: the code proposes the questions, the simulated person answers, all corroborations offered by the panel are confirmed, then diagnosis, deliverables and reveal. Six runs (three companies, two each), USD 1.70:
+A second harness (`scripts/arnes/guiada.ts`) runs complete practices: the code proposes the questions, the simulated person answers, all corroborations offered by the panel are confirmed, then diagnosis, deliverables and reveal.
 
-| Company | n | Ended by criterion | Planted cause among candidates | Complete Is / Is Not rows | Leaks | Answers without model |
-|---|---:|---:|---:|---:|---:|---:|
-| Dental clinic | 2 | 0 | 2 | 3.0 | 0 | 0 |
-| Online store | 2 | 0 | 0 | 5.0 | 0 | 0 |
-| Courier | 2 | 2 | 0 * | 2.5 | 0 | 0 |
-
-\* A third courier run, with texts saved, concluded the planted cause in other words ("the March re-zoning added stops from two distant neighbourhoods to the north route") and the comparator, which then only matched literal phrases, scored it as not found. The comparator now also recognizes the planted cause by shared word roots with its statement and mechanism, never closer to a false lead. The first two runs also ended by the criterion, but their texts were not saved, so they are not re-scored here.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/guiada-oscuro.svg">
+  <img alt="Guided interview with simulated companies: results per company for ending by criterion, planted cause among candidates, complete Is / Is Not rows and leaks" src="docs/img/guiada-claro.svg" width="100%">
+</picture>
 
 What this shows: no leaks and no fallbacks in any run; the courier case is solved; the dental clinic keeps the right cause as a candidate at N2 because the agent does not cite the appointment log as its evidence; the online store does not propose the planted cause. Six runs are a small sample.
 
@@ -213,29 +277,69 @@ Every public endpoint operates under spending caps, enforced in D1 before calls 
 
 When the simulated people's sub-cap is reached in practice mode, they answer with their authorized facts verbatim and the interface says so.
 
+## Security
+
+- **Secrets** (`META_API_KEY`, `SESION_SECRETO`) live in `.dev.vars` locally and in `wrangler secret` in production. They are never in code and never committed.
+- **Nothing private gets committed**: `scripts/revisar-publicable.mjs` blocks API keys, machine paths, personal email addresses and private files (`.dev.vars`, `.env`, `interno/`). It runs as a pre-commit hook and in CI; gitleaks scans the whole history in CI, and Dependabot watches the dependencies.
+- **Session**: an anonymous session in an HMAC-signed, `HttpOnly`, `SameSite=Lax` cookie (`Secure` over https), with per-IP limits on new sessions.
+- **Headers**: the API answers with a closed Content-Security-Policy, `X-Frame-Options: DENY` and `nosniff` (`secureHeaders` in `src/worker/index.ts`); the app gets its own CSP, `Permissions-Policy` (microphone for this site only) and HSTS from `public/_headers`. The page loads no third-party scripts or fonts.
+- **Request size**: 1 MB for JSON, 32 MB for audio, enforced while the body arrives.
+- **Spending**: the caps above, checked before every model call.
+
+To report a vulnerability, see [SECURITY.md](SECURITY.md).
+
 ## How to run it
 
-Requirements: Node.js with npm, a Cloudflare account for deployment, and a Meta API key. The key is a secret: it goes in `.dev.vars` locally or in `wrangler secret` in production, never in code, never committed.
+Requirements: Node.js 24 with npm, a Cloudflare account for deployment, and a Meta API key. The key is a secret: it goes in `.dev.vars` locally or in `wrangler secret` in production, never in code, never committed.
 
 1. Install dependencies: `npm install`
-2. Create `.dev.vars` in the repository root with your key (format only — never commit a real key):
+2. Turn on the pre-commit check once: `npm run hooks:instalar`
+3. Create `.dev.vars` in the repository root with your key (format only; never commit a real key):
 
    `META_API_KEY=<your-meta-api-key>`
 
-3. Run the development server: `npm run dev`
-4. Run the full check: `npm test` (Vitest plus the smoke test), or the complete gate `npx tsc -b && npx vitest run && npx vite build`. `npm run build` type-checks and builds.
+4. Run the development server: `npm run dev`
+5. Run the full check: `npm test` (Vitest plus the script tests), or the complete gate `npx tsc -b && npx vitest run && npx vite build`. `npm run revisar:publicable` checks that nothing private is tracked.
 
 Deployment is to Cloudflare Workers with a D1 database (binding `DB`, database `indagora-db`, configured in `wrangler.jsonc`):
 
 1. Apply migrations locally or remotely: `npm run db:migrate:local` / `npm run db:migrate:remote`
-2. Set the secret in production: `wrangler secret put META_API_KEY`
+2. Set the secrets in production: `npx wrangler secret put META_API_KEY` and `npx wrangler secret put SESION_SECRETO`
 3. Deploy: `npm run deploy`
 
 Model names, caps, and `DEMO_MODE` are environment variables (`MODEL_AGENT`, `MODEL_AGENT_CONTRIBUTOR`, `MODEL_TRANSCRIBE`, `TOPE_SESION_USD`, `TOPE_GLOBAL_USD`, `DEMO_MODE`), with defaults in `wrangler.jsonc` and `src/config/models.ts`.
 
-## Built during the event
+Scripts that run cases or harnesses (`scripts/correr-agente.mjs`, `scripts/arnes/`, `scripts/smoke.mjs`) write their outputs to `interno/`, a local folder that git ignores.
 
-All of the code in this repository was written from scratch, starting during the event. The guided-interview redesign (the six-step flow, practice mode and the second harness) was built after the submission deadline, on the branch `rediseno-entrevista`. AI tools assisted throughout: Claude Code as the development agent, and Meta's own Muse models for code review second opinions (`scripts/revisar-con-muse.mjs`) and delegated construction drafts (`scripts/muse-construir.mjs`). Every AI-produced change had to pass the same gate as any other change — TypeScript, the Vitest suite, and a production build — and the core rules of the product (citation verification, evidence levels, agent guards, spending caps) live in protected code that the construction tooling is not allowed to modify.
+## Built with
+
+| Layer | Tools |
+|---|---|
+| Runtime | Cloudflare Workers, D1 (SQLite) and Workers static assets; Wrangler 4 |
+| API | Hono 4, Zod 4 (one schema for validation and for the model's strict JSON output) |
+| Interface | React 19, Vite 8, TypeScript; no UI framework, one CSS file |
+| AI in the product | Meta Model API only: `muse-spark-1.3`, `muse-spark-1.3-contributor`, `muse-voice-transcribe-1.0` |
+| Tests | Vitest, `node:test`, and two evaluation harnesses in `scripts/arnes/` |
+| Security | GitHub Actions (CI, gitleaks), Dependabot, `scripts/revisar-publicable.mjs` |
+| Demo video | Remotion, Playwright, whisper.cpp (local subtitles), ffmpeg, ElevenLabs voice (free plan) |
+| Development | Claude Code as the coding agent; Muse (`muse-wonder-1.0`) for second-opinion code reviews and delegated drafts (`scripts/revisar-con-muse.mjs`, `scripts/muse-construir.mjs`) |
+
+All of the code in this repository was written from scratch, starting during the event. The guided-interview redesign (the six-step flow, practice mode and the second harness) and this repository cleanup were done after the submission deadline. Every AI-produced change passed the same gate as any other change (TypeScript, the Vitest suite and a production build), and the core rules of the product (citation verification, evidence levels, agent guards, spending caps) live in protected code that the construction tooling is not allowed to modify.
+
+## Repository layout
+
+```
+src/
+  nucleo/      pure logic: citations, evidence levels, agent guards, tools, deliverables, practice
+  worker/      Cloudflare Worker: routes, agent loop, Meta API client, spending caps
+  client/      React interface (the guided case)
+  config/      model names and prices, the only place they live
+migrations/    D1 schema
+scripts/       harnesses, smoke test, agent runner, publish check
+docs/          evaluation tables and the README images (docs/img/generar-svg.mjs draws the SVGs)
+public/        _headers for the static app
+video/         the demo video (separate Remotion project)
+```
 
 ## What Indagora does not do
 
@@ -243,7 +347,7 @@ Honesty about the boundaries is part of the design:
 
 - **It does not replace the consultant.** It investigates and shows its evidence; confirming corroborations, supplying documents, and deciding what to do remain human work. Its partial-delivery state exists precisely for the moments where only a person can move the case forward.
 - **It never calls anything "verified" on one person's word**, and it does not promise zero hallucinations. What it does is narrower and checkable: a conclusion without a real sentence behind it does not survive the code, and the trace shows every rejection.
-- **It does not measure climate or culture from interviews**, and it does not build a Pareto chart from remembered figures — concentration of causes is only computed from documents or specific testimony, never from memory.
+- **It does not measure climate or culture from interviews**, and it does not build a Pareto chart from remembered figures. Concentration of causes is only computed from documents or specific testimony, never from memory.
 - **It does not intervene early.** A cause below N3 gets a verification plan, not an intervention, no matter how plausible it sounds.
 - **It does not use real data.** Every case, person, and company in this repository is fictional, and no employer, real organization, or real person is referenced in the public material.
 
@@ -253,7 +357,7 @@ The deliverables follow published methods, cited in the code where they are impl
 
 ## Demo video
 
-Watch it at https://youtu.be/G1YpbEGqHDs (it shows the earlier interface). The 3-minute demo video is built in `video/` with [Remotion](https://www.remotion.dev). The product footage was recorded against a local server with real Meta Model API calls (`video/scripts/grabar-tomas.mjs`, Playwright); some scenes reopen saved cases and call no model. The English version of the workshop case used on screen is a faithful translation (`video/scripts/taller-en.mjs`). The voice-over was generated with ElevenLabs (free plan): *Voice: ElevenLabs*. Remotion has its own license (see remotion.dev/license); the MIT license below covers this project's own code, not Remotion.
+Watch it at https://youtu.be/G1YpbEGqHDs (it shows the earlier interface). The video is built in `video/` with [Remotion](https://www.remotion.dev); see [video/README.md](video/README.md). The product footage was recorded against a local server with real Meta Model API calls (`video/scripts/grabar-tomas.mjs`, Playwright); some scenes reopen saved cases and call no model. The English version of the workshop case used on screen is a faithful translation (`video/scripts/taller-en.mjs`). The voice-over was generated with ElevenLabs (free plan). Remotion has its own license (see remotion.dev/license); the MIT license below covers this project's own code, not Remotion.
 
 ## License
 
