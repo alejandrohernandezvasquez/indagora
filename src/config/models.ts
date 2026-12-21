@@ -1,5 +1,5 @@
 // Único lugar del código con nombres de modelo y precios. Los nombres se confirman con
-// GET /models (ver interno/docs/04-META-API.md) y se pueden cambiar con variables de entorno.
+// GET {META_API_BASE_URL}/models de la Meta Model API y se pueden cambiar con variables de entorno.
 
 export type Rol = 'agente' | 'contributor' | 'transcripcion';
 export type RolTexto = Exclude<Rol, 'transcripcion'>;

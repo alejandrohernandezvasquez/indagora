@@ -21,7 +21,7 @@ for (let f = 0; f < nV; f++) { let e = 0; for (let i = f * V; i < (f + 1) * V; i
 const largos = []; for (let f = 0; f < nV; ) { let g = f; while (g < nV && calla[g] === calla[f]) g++; if (calla[f] && g - f >= 75 && f > 0) largos.push([f * 10, g * 10]); f = g; }
 const primero = calla.findIndex((c) => !c) * 10; let ultimo = nV - 1; while (calla[ultimo]) ultimo--; ultimo = (ultimo + 1) * 10;
 console.log('respiros detectados (ms):', JSON.stringify(largos));
-const parrafos = readFileSync('narracion-para-pegar.txt', 'utf8').trim().split(/\n\n+/);
+const parrafos = readFileSync('guion/narracion-para-pegar.txt', 'utf8').trim().split(/\n\n+/);
 const guion = [];
 parrafos.forEach((p, b) => p.split(/\s+/).forEach((x) => guion.push({ x, b })));
 

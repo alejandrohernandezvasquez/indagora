@@ -1,54 +1,20 @@
-# Remotion video
+# Indagora · demo video
 
-<p align="center">
-  <a href="https://github.com/remotion-dev/logo">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-dark.apng">
-      <img alt="Animated Remotion Logo" src="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-light.gif">
-    </picture>
-  </a>
-</p>
+The 3-minute demo video (https://youtu.be/G1YpbEGqHDs), built with [Remotion](https://www.remotion.dev). It is a separate npm project: nothing here ships with the product.
 
-Welcome to your Remotion project!
+| Path | What it is |
+|---|---|
+| `src/` | The Remotion composition (`Demo.tsx`), timeline, subtitles and narration blocks |
+| `guion/` | The English script and the plain-text narration blocks used for the voice-over |
+| `public/clips/`, `public/paneles/` | Product footage and stills cut from the recorded takes |
+| `scripts/grabar-tomas.mjs` | Records takes of the local app with Playwright |
+| `scripts/clips.mjs`, `alinear.mjs`, `subtitulos.mjs`, `montar-audio.mjs` | Cut clips, align the script with whisper.cpp timings, build subtitles, mix the audio |
+| `scripts/capturas-readme.mjs` | Takes the screenshots in `docs/img/` from the demo case (needs a server in `DEMO_MODE`) |
 
-## Commands
-
-**Install Dependencies**
-
-```console
-npm i --loglevel=error
-```
-
-**Start Preview**
-
-```console
-npm run dev
-```
-
-**Render video**
-
-```console
+```powershell
+npm install
+npx remotion studio
 npx remotion render
 ```
 
-**Upgrade Remotion**
-
-```console
-npx remotion upgrade
-```
-
-## Docs
-
-Get started with Remotion by reading the [fundamentals page](https://www.remotion.dev/docs/the-fundamentals).
-
-## Help
-
-We provide help on our [Discord server](https://discord.gg/6VzzNDwUwV).
-
-## Issues
-
-Found an issue with Remotion? [File an issue here](https://github.com/remotion-dev/remotion/issues/new).
-
-## License
-
-Note that for some entities a company license is needed. [Read the terms here](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).
+Heavy local files (raw takes, narration MP3s, whisper.cpp) are ignored by `.gitignore`. The voice-over was generated with ElevenLabs (free plan). Remotion has its own license: https://www.remotion.dev/license. The MIT license of this repository covers the project's own code, not Remotion.
