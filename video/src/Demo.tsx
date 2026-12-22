@@ -126,7 +126,7 @@ const Tarjeta: React.FC<{ x: number; tag: string; sub: string; titulo: string; d
   </div>
 );
 
-const MetodoPanel: React.FC<{ f: number; m: number; pm: number }> = ({ f, m, pm }) => {
+const MetodoPanel: React.FC<{ f: number; pm: number }> = ({ f, pm }) => {
   if (pm <= 0) return null;
   const kt = atSafe(3, 'Kepner and', 0.8) - 6;
   const wb = atSafe(3, "Weisbord's six", 0.9) - 6;
@@ -196,7 +196,7 @@ const Escena3: React.FC = () => {
         Code is the referee:<br /><span style={{ color: C.muted, fontWeight: 400 }}>checks every step, can say no</span>
       </div>
       </div>
-      <MetodoPanel f={f} m={m} pm={pm} />
+      <MetodoPanel f={f} pm={pm} />
     </AbsoluteFill>
   );
 };
