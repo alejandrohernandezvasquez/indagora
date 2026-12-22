@@ -16,7 +16,7 @@ Useful details: the endpoint or file, the steps to reproduce, and what an attack
 
 ## Out of scope
 
-- The live demo runs in `DEMO_MODE` with fictional data only; denial of service by volume against it.
+- Denial of service by volume against the live demo. It holds fictional data only and runs in `DEMO_MODE`, which replays recorded model calls. Practice mode is the exception: it always calls the model, under the spending caps listed above.
 - Findings that need a stolen Cloudflare or Meta account.
 
 ## How secrets are handled
