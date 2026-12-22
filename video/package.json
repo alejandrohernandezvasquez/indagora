@@ -17,11 +17,11 @@
   "devDependencies": {
     "@remotion/eslint-config-flat": "4.0.551",
     "@remotion/install-whisper-cpp": "4.0.551",
-    "@types/react": "19.3.0",
-    "@types/web": "0.0.166",
+    "@types/react": "19.3.4",
+    "@types/web": "0.0.369",
     "eslint": "10.17.0",
-    "playwright": "^1.64.1",
-    "prettier": "3.8.1",
+    "playwright": "^1.66.1",
+    "prettier": "3.10.3",
     "typescript": "5.9.3"
   },
   "scripts": {
